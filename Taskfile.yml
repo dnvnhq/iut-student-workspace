@@ -10,6 +10,13 @@ tasks:
     cmds:
       - docker buildx bake -f bake.hcl local
 
+  local:build:vibe:
+    desc: Build dev agent image locally
+    aliases:
+      - build:agent
+    cmds:
+      - docker buildx bake -f bake.hcl local_agent
+
   published:compose:up:
     desc: Create the Compose stack with the published image
     aliases:

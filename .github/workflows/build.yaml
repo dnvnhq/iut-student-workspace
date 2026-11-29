@@ -8,14 +8,14 @@ on:
       - main
     paths:
       - .github/workflows/build.yaml
-      - dockerfile
+      - docker/app.dockerfile
       - bake.hcl
       - scripts/**
       - configurations/**
 
 jobs:
   version:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     outputs:
       version: ${{ steps.version.outputs.value }}
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
@@ -30,7 +30,7 @@ jobs:
         run: echo "value=$(date -u +'%Y.%m.%d.%H%M')" >> "$GITHUB_OUTPUT"
 
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     needs: version
     if: github.ref == 'refs/heads/main'
     steps:
@@ -60,7 +60,7 @@ jobs:
             VERSION=${{ needs.version.outputs.version }}
 
   tag:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     needs: [version, build]
     if: github.ref == 'refs/heads/main'
     permissions:

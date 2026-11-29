@@ -4,8 +4,13 @@ variable "VERSION" {
 
 target "_common" {
     context    = "."
-    dockerfile = "dockerfile"
+    dockerfile = "docker/app.dockerfile"
     target   = "dev"
+}
+
+target "_common_agent" {
+    context    = "."
+    dockerfile = "docker/agent.dockerfile"
 }
 
 target "local" {
@@ -15,10 +20,15 @@ target "local" {
     ]
 }
 
+target "local_agent" {
+    inherits = ["_common_agent"]
+    tags     = [
+        "iut-student-workspace:agent-latest",
+    ]
+}
+
 target "release" {
-    context    = "."
-    dockerfile = "dockerfile"
-    target   = "dev"
+    inherits = ["_common"]
     args = {
         APP_VERSION = "${VERSION}"
     }
@@ -26,5 +36,17 @@ target "release" {
     tags     = [
         "donovanbroquin/iut-student-workspace:latest",
         "donovanbroquin/iut-student-workspace:${VERSION}"
+    ]
+}
+
+target "agent" {
+    inherits = ["_common_agent"]
+    args = {
+        APP_VERSION = "${VERSION}"
+    }
+    platforms = ["linux/amd64", "linux/arm64"]
+    tags     = [
+        "donovanbroquin/iut-student-workspace:agent-latest",
+        "donovanbroquin/iut-student-workspace:agent-${VERSION}"
     ]
 }

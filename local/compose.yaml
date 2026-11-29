@@ -41,6 +41,14 @@ services:
       - 8025:8025
     networks: *networks
 
+  agent:
+    container_name: weather-agent
+    image: ${IMAGE_AGENT:-donovanbroquin/iut-student-workspace:agent-latest}
+    restart: *restart
+    environment:
+      - MCP_TOKEN=${MCP_TOKEN:?set MCP_TOKEN in .env or the environment}
+    networks: *networks
+
 volumes:
   weather_postgres_data:
 
