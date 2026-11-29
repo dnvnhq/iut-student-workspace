@@ -23,3 +23,10 @@ tasks:
       - term
     cmds:
       - docker exec -it weather-application /usr/bin/fish
+
+  local:agent:
+    desc: Open a terminal into the local Compose stack's agent container
+    aliases:
+      - agent
+    cmds:
+      - docker exec -it weather-agent /bin/bash
