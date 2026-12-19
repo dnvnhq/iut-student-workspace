@@ -2,14 +2,14 @@
 # Multi-stage: install the CLI in a builder stage (pruning other-platform
 # binaries) so the final image only carries what this platform needs.
 
-FROM oven/bun:1.4.5-slim AS cli
+FROM oven/bun:1.5.0-slim AS cli
 ENV BUN_INSTALL=/usr/local
 RUN bun add -g --trust @opencode/cli && \
     ARCH="$(uname -m | sed -e 's/x86_64/x64/' -e 's/aarch64/arm64/')" && \
     cd /usr/local/install/global/node_modules/@opencode && \
     for d in cli-*; do case "$d" in cli-"$ARCH") ;; *) rm -rf "$d" ;; esac; done
 
-FROM oven/bun:1.4.5-slim
+FROM oven/bun:1.5.0-slim
 
 ENV DEBIAN_FRONTEND=noninteractive
 
